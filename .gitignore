@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Logs
+logs/
+*.log
+
+# Generated dog images
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.webp
+
+# Generated Excel data
+data/*.xlsx
+
+# Environment / secrets
+.env
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
