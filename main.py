@@ -19,7 +19,6 @@ from colorama import Fore, init
 
 init(autoreset=True)
 console = Console()
-
 DATA_FILES = {
     "advice": "data/advice_data.xlsx",
     "books": "data/books_data.xlsx",
@@ -77,7 +76,7 @@ def init_excel_files():
 
 def show_loading():
     # Small loading animation without delaying the program unnecessarily.
-    for _ in track(range(20), description="[green]Fetching data"):
+    for _ in track(range(200), description="[green]Fetching data"):
         pass
 
 
@@ -88,11 +87,11 @@ def show_loading():
 def welcome():
     banner = """
 ╔══════════════════════════════════════════════════════════════╗
-║                     DAILY MOTIVATION HUB                    ║
+║                     DAILY MOTIVATION HUB                     ║
 ║                                                              ║
-║         Your one-stop destination for daily inspiration!    ║
+║         Your one-stop destination for daily inspiration!     ║
 ║                                                              ║
-║   Books  |  Advice  |  Quotes  |  Cute Dogs                 ║
+║   Books  |  Advice  |  Quotes  |  Cute Dogs                  ║
 ╚══════════════════════════════════════════════════════════════╝
 """
     print(Fore.GREEN + banner)
@@ -100,22 +99,21 @@ def welcome():
 
 def menu():
     menu_text = """
-┌──────────────────────────────────────────────────────────────┐
-│                    DAILY MOTIVATION HUB                      │
-├──────────────────────────────────────────────────────────────┤
-│                                                              │
-│   💡 1. Get Advice                                           │
-│   🎯 2. Get Quote                                            │
-│   📚 3. Get Harry Potter Recommendation                      │
-│   📊 4. Get Stats                                            │
-│   🐕 5. Get Cute Dog Image                                   │
-│   🌟 6. Get All Data                                         │
-│   🚪 7. Exit                                                 │
-│                                                              │
-└──────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                    DAILY MOTIVATION HUB                     │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│   💡 1. Get Advice                                          │
+│   🎯 2. Get Quote                                           │
+│   📚 3. Get Harry Potter Recommendation                     │
+│   📊 4. Get Stats                                           │
+│   🐕 5. Get Cute Dog Image                                  │
+│   🌟 6. Get All Data                                        │
+│   🚪 7. Exit                                                │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
 """
     print(Fore.BLUE + menu_text)
-
 
 def card(title, text, subtitle="", color="green"):
     panel = Panel(
@@ -126,7 +124,6 @@ def card(title, text, subtitle="", color="green"):
         padding=(1, 2),
     )
     console.print(panel)
-
 
 # ---------------------------------------------------------
 # API
@@ -154,7 +151,6 @@ def make_api_request(api_name, timeout=15):
 
         if data is None:
             raise ValueError("API returned empty data")
-
         return data
 
     except requests.exceptions.Timeout:
